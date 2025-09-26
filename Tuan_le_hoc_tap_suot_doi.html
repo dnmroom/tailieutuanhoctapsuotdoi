@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỹ Năng Số: Công Dân Tinh Thông</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+        }
+        .slide {
+            min-height: 700px;
+            background: linear-gradient(to bottom right, #1e3a8a, #312e81);
+            border-radius: 1.5rem;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            padding: 3rem;
+            transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .slide.prev {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        .navigation-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background-color: rgba(30, 58, 138, 0.8);
+            border-radius: 9999px;
+            padding: 1rem;
+            box-shadow: 0 0 10px #3b82f6;
+            transition: all 0.3s ease;
+        }
+        .navigation-button:hover {
+            background-color: #1e3a8a;
+            box-shadow: 0 0 15px #60a5fa;
+        }
+        #prevBtn { left: 2rem; }
+        #nextBtn { right: 2rem; }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: rgba(30, 58, 138, 0.6);
+            border-radius: 1rem;
+            padding: 1rem;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+        .grid-item img {
+            height: 100px;
+            margin-bottom: 1rem;
+        }
+        .slide-footer {
+            margin-top: auto;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #60a5fa;
+            color: #93c5fd;
+        }
+        .list-style-none {
+            list-style: none;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .logo {
+            width: 80px;
+            height: auto;
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            animation: logoFadeIn 1s ease-in-out forwards;
+            filter: drop-shadow(0 0 5px #3b82f6);
+        }
+        @keyframes logoFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .neon-text {
+            text-shadow: 0 0 5px #60a5fa, 0 0 10px #3b82f6;
+        }
+        @media (max-width: 768px) {
+            .slide {
+                padding: 1.5rem;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .navigation-button {
+                padding: 0.75rem;
+            }
+            #prevBtn { left: 0.5rem; }
+            #nextBtn { right: 0.5rem; }
+            .logo {
+                width: 60px;
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+
+<div class="slide-container relative w-full h-[700px]">
+
+    <!-- Slide 1: Trang bìa -->
+    <div id="slide1" class="slide bg-gradient-to-br from-blue-900 to-indigo-900 text-white active flex flex-col justify-center items-center">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="w-32 md:w-48 mb-8 fade-in logo">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4 text-center fade-in neon-text">CẨM NANG KỸ NĂNG SỐ</h1>
+        <h2 class="text-3xl md:text-4xl font-light text-center fade-in neon-text">CÔNG DÂN SỐ TINH THÔNG</h2>
+        <p class="mt-8 text-lg md:text-xl font-light text-center fade-in">Tài liệu bồi dưỡng trong giờ sinh hoạt và học tập trải nghiệm, khám phá sức mạnh của công nghệ tương lai!</p>
+    </div>
+
+    <!-- Slide 2: Lời mở đầu hài hước -->
+    <div id="slide2" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-8 fade-in neon-text">Chào các "Công dân số" tương lai!</h2>
+        <div class="flex-grow flex items-center">
+            <div class="w-full">
+                <p class="text-2xl text-blue-100 leading-relaxed mb-6 fade-in">
+                    Bạn có bao giờ thấy bạn mình "cắm mặt" vào điện thoại cả ngày mà vẫn làm bài xong sớm, điểm cao không? Đó là vì họ biết cách sử dụng công nghệ như một trợ thủ siêu việt!
+                </p>
+                <p class="text-2xl text-blue-100 leading-relaxed mb-6 fade-in" style="animation-delay: 0.2s;">
+                    Bí mật không phải siêu năng lực, mà là biến AI và công cụ số thành "người bạn đồng hành" thay vì "kẻ đánh cắp thời gian". Hãy tưởng tượng bạn có một robot thông minh giúp đỡ mọi việc!
+                </p>
+                <p class="text-2xl text-blue-100 leading-relaxed fade-in" style="animation-delay: 0.4s;">
+                    Hôm nay, chúng ta sẽ cùng khám phá bí kíp đó với những ví dụ thực tế và mẹo hay!
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 3: Ba trụ cột, hình ảnh biểu tượng -->
+    <div id="slide3" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-12 text-center fade-in neon-text">Ba Trụ Cột Kỹ Năng Cốt Lõi</h2>
+        <div class="grid-3 flex-grow">
+            <div class="grid-item fade-in">
+                <img src="https://placehold.co/100x100/3b82f6/ffffff?text=Cộng+Tác" alt="Icon làm chủ công cụ">
+                <h3 class="text-xl font-semibold mb-2 text-blue-100">1. Làm Chủ Công Cụ</h3>
+                <p class="text-blue-300">Thành thạo các "vũ khí" văn phòng trực tuyến để làm việc nhóm hiệu quả hơn bao giờ hết.</p>
+                <p class="text-sm text-blue-400 mt-2">Docs, Sheets, Slides, Teams... với ví dụ thực tế như lập kế hoạch dự án nhóm.</p>
+            </div>
+            <div class="grid-item fade-in" style="animation-delay: 0.2s;">
+                <img src="https://placehold.co/100x100/60a5fa/ffffff?text=Tri+Thức" alt="Icon khai thác tri thức">
+                <h3 class="text-xl font-semibold mb-2 text-blue-100">2. Khai Thác Tri Thức</h3>
+                <p class="text-blue-300">Tìm kiếm thông tin chất lượng như một "thám tử công nghệ", tránh fake news và dữ liệu lỗi thời.</p>
+                <p class="text-sm text-blue-400 mt-2">Thư viện số, MOOCs, với mẹo kiểm tra nguồn uy tín.</p>
+            </div>
+            <div class="grid-item fade-in" style="animation-delay: 0.4s;">
+                <img src="https://placehold.co/100x100/93c5fd/ffffff?text=An+Toàn" alt="Icon an toàn mạng">
+                <h3 class="text-xl font-semibold mb-2 text-blue-100">3. An Toàn Mạng</h3>
+                <p class="text-blue-300">"Phòng thủ" trước các chiêu lừa đảo online tinh vi, bảo vệ dữ liệu cá nhân.</p>
+                <p class="text-sm text-blue-400 mt-2">Mật khẩu mạnh, 2FA, nhận diện Phishing với ví dụ thực tế từ các vụ hack nổi tiếng.</p>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <p>Đây là những kỹ năng giúp bạn đi tắt đón đầu trong công việc và cuộc sống, như một robot thông minh trong thế giới số!</p>
+        </div>
+    </div>
+    
+    <!-- Slide 4: Chi tiết làm chủ công cụ -->
+    <div id="slide4" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-8 fade-in neon-text">1. Làm Chủ Công Cụ Văn Phòng Trực Tuyến</h2>
+        <div class="flex-grow">
+            <h3 class="text-2xl font-semibold text-blue-400 mb-4 fade-in">Cộng Tác Đồng Thời - Đừng Gửi File Qua Lại Nữa!</h3>
+            <p class="text-blue-100 mb-6 fade-in">
+                **Ví dụ thực tế:** Cả nhóm làm báo cáo "Thực trạng ngành cơ khí Thái Bình". Một bạn tạo Google Docs, chia sẻ link, mọi người chỉnh sửa cùng lúc, theo dõi thay đổi thời gian thực.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="fade-in bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">Kỹ năng nâng cao: Gán nhiệm vụ & Theo dõi</h4>
+                    <p class="text-blue-100 mt-2">
+                        Sử dụng @mention để gán việc, thêm bình luận với deadline. Ví dụ: "@Lan: Phân tích dữ liệu, hạn 15/10".
+                    </p>
+                    <ul class="list-none mt-2 space-y-1 text-blue-200">
+                        <li>- **Lợi ích:** Tăng trách nhiệm, tránh quên việc, quản lý như dự án chuyên nghiệp.</li>
+                        <li>- **Mẹo:** Kết hợp với Google Keep cho note cá nhân.</li>
+                    </ul>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">Thực hành:</h4>
+                    <p class="text-blue-100 mt-2">
+                        **GVCN:** Chia nhóm 4 người. Tạo Sheets lập kế hoạch ngoại khóa: danh sách, chi phí, phân công, với nhắc nhở tự động.
+                    </p>
+                    <ul class="list-none mt-2 space-y-1 text-blue-200">
+                        <li>- Thêm công thức tính tổng chi phí.</li>
+                        <li>- Chia sẻ và chỉnh sửa nhóm.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Tự chủ quản lý thời gian -->
+    <div id="slide5" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-8 fade-in neon-text">1. Làm Chủ Công Cụ: Quản Lý Thời Gian</h2>
+        <div class="flex-grow">
+            <h3 class="text-2xl font-semibold text-blue-400 mb-4 fade-in">Biến smartphone thành trợ lý cá nhân thông minh!</h3>
+            <p class="text-blue-100 mb-6 fade-in">
+                Thay vì giấy nhớ hỗn loạn, dùng app để tổ chức cuộc sống như một AI quản lý.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="fade-in bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">Ví dụ với Google Calendar:</h4>
+                    <p class="text-blue-100 mt-2">
+                        Tạo sự kiện cho tiết thực hành, đặt nhắc nhở 30 phút trước, chia sẻ lịch với nhóm để đồng bộ.
+                    </p>
+                    <ul class="list-none mt-2 space-y-1 text-blue-200">
+                        <li>- Thêm địa điểm, mô tả chi tiết.</li>
+                        <li>- Tích hợp với email cho thông báo.</li>
+                    </ul>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">Ví dụ với Google Tasks:</h4>
+                    <p class="text-blue-100 mt-2">
+                        Liệt kê bài tập, ưu tiên màu sắc (đỏ cho khẩn), đặt hạn chót với nhắc nhở đẩy.
+                    </p>
+                    <ul class="list-none mt-2 space-y-1 text-blue-200">
+                        <li>- Tích hợp Calendar cho tự động.</li>
+                        <li>- Chia sẻ task với bạn bè.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 fade-in" style="animation-delay: 0.4s;">
+                <p class="text-blue-100 font-bold text-center">
+                    **Tìm hiểu thêm:** Xem video "Google for Education Advanced Tips" trên YouTube để trở thành pro!
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 6: Chi tiết khai thác OER -->
+    <div id="slide6" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-8 fade-in neon-text">2. Khai Thác Kho Tàng Tri Thức Mở (OER)</h2>
+        <div class="flex-grow">
+            <h3 class="text-2xl font-semibold text-blue-400 mb-4 fade-in">Mỏ Vàng Tri Thức: "Đào" ở đâu cho đúng?</h3>
+            <p class="text-blue-100 mb-6 fade-in">
+                Không phải mọi thông tin đều vàng, học cách lọc như thám tử để tránh "kim loại giả"!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="fade-in bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">1. Uy tín (Authority)</h4>
+                    <p class="text-blue-100 mt-2">
+                        Tác giả là chuyên gia? Nguồn từ tổ chức uy tín?
+                    </p>
+                    <p class="text-sm text-blue-400 mt-2">
+                        **Ví dụ:** Bài từ Harvard.edu đáng tin hơn blog cá nhân. Kiểm tra bằng Google Scholar.
+                    </p>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">2. Liên quan (Relevance)</h4>
+                    <p class="text-blue-100 mt-2">
+                        Nội dung khớp mục tiêu học tập?
+                    </p>
+                    <p class="text-sm text-blue-400 mt-2">
+                        **Ví dụ:** Tìm "cấu tạo động cơ" thay vì "xe hơi tương lai" cho đồ án cơ khí.
+                    </p>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.4s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">3. Cập nhật (Currency)</h4>
+                    <p class="text-blue-100 mt-2">
+                        Thông tin mới nhất? Không lỗi thời?
+                    </p>
+                    <p class="text-sm text-blue-400 mt-2">
+                        **Ví dụ:** Trong AI, bài 2025 tốt hơn 2018. Sử dụng filter date trên Google.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 7: Trích dẫn và đạo văn -->
+    <div id="slide7" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-8 fade-in neon-text">Nguyên Tắc Trích Dẫn & Tôn Trọng Bản Quyền</h2>
+        <div class="flex-grow">
+            <h3 class="text-2xl font-semibold text-blue-400 mb-4 fade-in">Vì sao phải trích dẫn? Để tránh "ăn cắp ý tưởng"!</h3>
+            <p class="text-blue-100 mb-6 fade-in">
+                Trích dẫn giúp tôn trọng tác giả, tránh đạo văn - lỗi nghiêm trọng có thể dẫn đến kỷ luật.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="fade-in bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">Ví dụ về Đạo văn:</h4>
+                    <p class="text-blue-100 mt-2 italic">
+                        **Sai:** "Marketing là quá trình kết nối công ty và khách hàng."
+                    </p>
+                    <p class="text-blue-100 mt-2">
+                        **Đúng:** "Theo Kotler (2020), marketing là quá trình kết nối công ty và khách hàng [Nguồn: Book Title]."
+                    </p>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">Mẹo thực hành:</h4>
+                    <p class="text-blue-100 mt-2">
+                        Sử dụng Citations trong Docs/Word, theo APA/MLA. Thêm danh mục tham khảo cuối bài.
+                    </p>
+                    <ul class="list-none mt-2 space-y-1 text-blue-200">
+                        <li>- Kiểm tra bằng tool như Grammarly Plagiarism Checker.</li>
+                        <li>- Áp dụng cho mọi bài tập, báo cáo.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 fade-in" style="animation-delay: 0.4s;">
+                <p class="text-blue-100 font-bold text-center">
+                    **Tìm hiểu thêm:** Video "Hướng dẫn trích dẫn APA 2025" trên YouTube để master kỹ năng này.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 8: Chi tiết an toàn mạng -->
+    <div id="slide8" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-8 fade-in neon-text">3. Bảo Mật Thông Tin & An Toàn Mạng</h2>
+        <div class="flex-grow">
+            <h3 class="text-2xl font-semibold text-blue-400 mb-4 fade-in">Phòng Tuyến Bảo Mật Cá Nhân Như Một Chiến Binh Mạng</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="fade-in bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300 mb-2">Mật khẩu mạnh & duy nhất:</h4>
+                    <p class="text-blue-100">12+ ký tự, chữ+số+đặc biệt. Sử dụng manager như LastPass.</p>
+                    <p class="text-sm text-blue-400 mt-2">**Ví dụ:** Yếu: 'matkhau123'. Mạnh: 'Tb!2025@Cdn*AI'.</p>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300 mb-2">Kích hoạt Xác thực 2 yếu tố (2FA):</h4>
+                    <p class="text-blue-100">Lớp bảo vệ thứ 2, dùng app như Google Authenticator.</p>
+                    <p class="text-sm text-blue-400 mt-2">**Ví dụ:** Mã OTP gửi SMS hoặc app khi đăng nhập lạ.</p>
+                </div>
+            </div>
+            <div class="mt-8 fade-in" style="animation-delay: 0.4s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                <h3 class="text-2xl font-semibold text-blue-400 mb-4">Nhận diện Lừa Đảo Giả Mạo (Phishing)</h3>
+                <p class="text-blue-100 mb-4">Kẻ xấu lừa bạn click link giả, đánh cắp info.</p>
+                <ul class="list-none space-y-2 text-blue-100">
+                    <li class="flex items-center space-x-2">- <svg class="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg> <span class="font-bold">Email lạ:</span> 'nganhang@fake.com' giả mạo ngân hàng, hứa tặng quà.</li>
+                    <li class="flex items-center space-x-2">- <svg class="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg> <span class="font-bold">Link đáng ngờ:</span> Hover để kiểm tra URL thật trước click. Sử dụng VPN cho an toàn hơn.</li>
+                    <li class="flex items-center space-x-2">- <svg class="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg> <span class="font-bold">Mẹo:</span> Báo cáo phishing cho Google hoặc trường học.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 9: Giới thiệu sâu về AI -->
+    <div id="slide9" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-8 fade-in neon-text">Sử Dụng AI: Trợ Thủ Đắc Lực Trong Thế Giới Số</h2>
+        <div class="flex-grow">
+            <h3 class="text-2xl font-semibold text-blue-400 mb-4 fade-in">AI không thay thế bạn, nhưng người dùng AI thông minh sẽ dẫn đầu!</h3>
+            <p class="text-blue-100 mb-6 fade-in">
+                AI là công nghệ học hỏi từ dữ liệu, dự đoán và hỗ trợ con người. Từ ChatGPT đến trợ lý ảo, AI đang thay đổi mọi ngành nghề như y tế (chẩn đoán bệnh), giao thông (xe tự lái), và giáo dục (học cá nhân hóa).
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="fade-in bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">1. AI là "Trợ Lý" Thông Minh</h4>
+                    <ul class="list-none mt-2 space-y-2 text-blue-100">
+                        <li>- **Ví dụ:** ChatGPT tóm tắt tài liệu dài, tạo dàn ý báo cáo, hoặc giải thích khái niệm phức tạp như "machine learning" với ví dụ thực tế.</li>
+                        <li>- **Ứng dụng thực tế:** Trong học tập, AI giúp phân tích dữ liệu Sheets, gợi ý ý tưởng cho đồ án cơ khí, hoặc dịch tài liệu nhanh chóng.</li>
+                        <li>- **Lợi ích:** Tiết kiệm thời gian, tăng sáng tạo, hỗ trợ học tập cá nhân hóa – nhưng luôn kiểm tra output để tránh lỗi hallucination (thông tin giả).</li>
+                    </ul>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">2. Tránh "Cái Bẫy" Lười Biếng</h4>
+                    <p class="text-blue-100 mt-2">
+                        Copy-paste AI mà không chỉnh sửa có thể dẫn đến thông tin sai, đạo văn, hoặc mất kỹ năng suy nghĩ phê phán.
+                    </p>
+                    <ul class="list-none mt-2 space-y-2 text-blue-100">
+                        <li>- **Lời khuyên:** Sử dụng AI như công cụ hỗ trợ, thêm quan điểm cá nhân. Kiểm tra nguồn với Google hoặc công cụ fact-check.</li>
+                        <li>- **Rủi ro:** AI có thể bias (thiên kiến) từ dữ liệu huấn luyện, hoặc không cập nhật thông tin mới nhất (ví dụ: sự kiện sau 2023).</li>
+                        <li>- **Mẹo:** Kết hợp AI với kiến thức cá nhân để tạo nội dung độc đáo, tránh bị phát hiện đạo văn bởi tool như Turnitin.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Cách viết Prompt -->
+    <div id="slide10" class="slide">
+        <img src="logocdn.png" alt="Logo Trường Cao đẳng Nghề Thái Bình" class="logo">
+        <h2 class="text-4xl font-bold text-blue-200 mb-8 fade-in neon-text">Kỹ Thuật Viết Prompt Hiệu Quả Cho AI</h2>
+        <div class="flex-grow">
+            <h3 class="text-2xl font-semibold text-blue-400 mb-4 fade-in">Prompt tốt = Kết quả tuyệt vời! Hãy làm chủ "ngôn ngữ" của AI.</h3>
+            <p class="text-blue-100 mb-6 fade-in">
+                Prompt là lệnh bạn đưa cho AI, càng chi tiết và rõ ràng, AI càng hiểu và trả lời chính xác. Nghĩ như hướng dẫn một trợ lý thông minh.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="fade-in bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">1. Nguyên tắc cơ bản viết Prompt</h4>
+                    <ul class="list-none mt-2 space-y-2 text-blue-100">
+                        <li>- **Rõ ràng & Cụ thể:** Chỉ định vai trò (e.g., "Bạn là giáo viên cơ khí"), nhiệm vụ, định dạng output (e.g., "Trả lời dưới dạng danh sách bullet").</li>
+                        <li>- **Ví dụ:** Xấu: "Giải thích machine learning." Tốt: "Giải thích machine learning cho học sinh cao đẳng nghề, với ví dụ từ ngành cơ khí, dưới dạng 5 điểm chính."</li>
+                        <li>- **Thêm ngữ cảnh:** Cung cấp dữ liệu đầu vào (e.g., "Dựa trên dữ liệu này: [paste dữ liệu], phân tích xu hướng.").</li>
+                    </ul>
+                </div>
+                <div class="fade-in" style="animation-delay: 0.2s;" class="bg-indigo-900 p-4 rounded-lg" style="box-shadow: 0 0 10px #60a5fa;">
+                    <h4 class="text-xl font-bold text-blue-300">2. Kỹ thuật nâng cao & Thực hành</h4>
+                    <ul class="list-none mt-2 space-y-2 text-blue-100">
+                        <li>- **Chain of Thought:** Yêu cầu AI suy nghĩ từng bước (e.g., "Suy nghĩ từng bước: Phân tích vấn đề, đưa giải pháp, kết luận.").</li>
+                        <li>- **Ví dụ thực tế:** "Viết báo cáo ngắn về ứng dụng AI trong cơ khí, bao gồm 3 ví dụ, trích dẫn nguồn, độ dài 500 từ."</li>
+                        <li>- **Mẹo:** Thử nghiệm và tinh chỉnh prompt nếu output không tốt. Sử dụng tool như Prompt Engineering Guide để học thêm.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 fade-in" style="animation-delay: 0.4s;">
+                <p class="text-blue-100 font-bold text-center">
+                    **Thực hành:** Thử prompt trên ChatGPT: "Là sinh viên cơ khí, gợi ý ý tưởng đồ án sử dụng AI, với ngân sách dưới 10 triệu VND."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Tổng kết và lời khuyên -->
+    <div id="slide11" class="slide bg-gradient-to-br from-indigo-900 to-blue-900 text-white flex flex-col justify-center items-center">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center fade-in neon-text">Kết Luận và Lời Khuyên</h2>
+        <p class="text-lg md:text-xl font-light text-center mb-8 fade-in" style="animation-delay: 0.2s;">
+            Hãy nhớ, Kỹ năng số không phải là đích đến, mà là hành trình để bạn trở thành công dân số tinh thông trong kỷ nguyên AI.
+        </p>
+        <ul class="list-none space-y-4 text-center text-lg md:text-xl fade-in" style="animation-delay: 0.4s;">
+            <li>- **Học để làm:** Áp dụng ngay những gì đã học vào bài tập và cuộc sống hàng ngày.</li>
+            <li>- **Chủ động tìm kiếm:** Khám phá thêm trên YouTube, MOOCs, và thực hành prompt với AI miễn phí.</li>
+            <li>- **Tự tin và an toàn:** Sử dụng công nghệ một cách thông minh, tỉnh táo, và đạo đức.</li>
+        </ul>
+        <div class="slide-footer text-white fade-in" style="animation-delay: 0.6s;">
+            <p class="mt-8 text-xl font-semibold">
+                Chúc các em học tập tốt và chinh phục thế giới số với sức mạnh AI!
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Navigation Buttons -->
+<button id="prevBtn" class="navigation-button p-4 rounded-full shadow-lg">
+    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+</button>
+<button id="nextBtn" class="navigation-button p-4 rounded-full shadow-lg">
+    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+</button>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active', 'prev'));
+        if (index < 0) {
+            index = slides.length - 1;
+        } else if (index >= slides.length) {
+            index = 0;
+        }
+        slides[currentSlide].classList.add('prev');
+        slides[index].classList.add('active');
+        currentSlide = index;
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+        showSlide(currentSlide + 1);
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        showSlide(currentSlide - 1);
+    });
+
+    // Handle keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            showSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft') {
+            showSlide(currentSlide - 1);
+        }
+    });
+
+    showSlide(0); // Show the first slide initially
+</script>
+</body>
+</html>
